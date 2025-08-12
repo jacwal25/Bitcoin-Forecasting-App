@@ -28,16 +28,17 @@ def predict_next_days():
         lags.append(pred)
     return preds, realtime_price
 
-st.title('Bitcoin Price Forecast (1-7 Days)')
+st.title('Bitcoin Price Forecast')
 
-if st.button('Refresh Prediction'):
+if st.button('Get Prediction'):
     with st.spinner('Predicting...'):
         preds, realtime_price = predict_next_days()
         st.success('Prediction complete!')
-        st.write(f"Latest real-time BTC-USD price: ${realtime_price:.2f}")
+        st.write(f"Latest BTC-USD price: ${realtime_price:.2f}")
+        
         df_pred = pd.DataFrame({
             'Day': [f'Day {i+1}' for i in range(FORECAST_DAYS)],
-            'Predicted Close Price': preds
+            'Predicted Price': preds
         })
         st.table(df_pred)
         st.line_chart(df_pred.set_index('Day'))
